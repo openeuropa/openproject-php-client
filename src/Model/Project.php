@@ -29,6 +29,7 @@ final readonly class Project
         public ?Formattable $statusExplanation,
         public ?\DateTimeImmutable $createdAt,
         public ?\DateTimeImmutable $updatedAt,
+        public CustomFields $customFields,
     ) {
     }
 
@@ -43,6 +44,7 @@ final readonly class Project
     public static function fromApiResponse(array $data): self
     {
         $hal = new HalResource($data);
+        $embedded = $hal->getArray('_embedded');
 
         return new self(
             $hal->requireInt('id'),
@@ -56,6 +58,7 @@ final readonly class Project
             $hal->formattable('statusExplanation'),
             $hal->getDateTime('createdAt'),
             $hal->getDateTime('updatedAt'),
+            CustomFields::fromApiResponse($embedded),
         );
     }
 }
